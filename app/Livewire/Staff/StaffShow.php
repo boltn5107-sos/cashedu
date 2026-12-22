@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Staff;
 
+use App\Mail\SalaryPaidMail;
 use App\Models\SalaryPayment;
 use App\Models\Staff;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 
 class StaffShow extends Component
@@ -65,11 +67,7 @@ class StaffShow extends Component
             return;
         }
 
-        $year  = now()->year;
-        $count = SalaryPayment::whereYear('created_at', $year)->count() + 1;
-        $ref   = 'B-' . $year . '-' . str_pad($count, 4, '0', STR_PAD_LEFT);
-
-        SalaryPayment::create([
+        $salaryPayment = SalaryPayment::create([
             'staff_id'         => $this->staff->id,
             'school_id'        => $schoolId,
             'period'           => $period,
@@ -79,14 +77,21 @@ class StaffShow extends Component
             'deduction_reason' => $this->deductionReason ?: null,
             'net_paid'         => $this->netPaid,
             'payment_method'   => $this->payMethod,
-            'receipt_ref'      => $ref,
             'paid_at'          => now()->toDateString(),
             'recorded_by'      => auth()->id(),
         ]);
 
         $this->staff->load(['salaryPayments' => fn($q) => $q->orderByDesc('paid_at')->limit(12)]);
         $this->showPayForm = false;
-        session()->flash('success', 'Salaire enregistré — ' . $ref);
+        session()->flash('success', 'Salaire enregistré — ' . $salaryPayment->receipt_ref);
+
+        // Envoyer confirmation par e-mail au directeur connecté
+        try {
+            $salaryPayment->load('staff.school');
+            Mail::to(auth()->user()->email)->send(new SalaryPaidMail($salaryPayment));
+        } catch (\Throwable) {
+            // Echec mail silencieux
+        }
     }
 
     public function render()

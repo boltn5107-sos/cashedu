@@ -15,6 +15,7 @@ class StudentForm extends Component
     public string $last_name     = '';
     public string $parent_phone  = '';
     public string $parent_name   = '';
+    public string $parent_email  = '';
     public string $class_room_id = '';
 
     protected function rules(): array
@@ -26,6 +27,7 @@ class StudentForm extends Component
             'last_name'     => 'required|string|max:100',
             'parent_phone'  => 'required|string|max:20',
             'parent_name'   => 'nullable|string|max:100',
+            'parent_email'  => 'nullable|email|max:150',
             'class_room_id' => "required|exists:class_rooms,id,school_id,{$schoolId}",
         ];
     }
@@ -34,6 +36,7 @@ class StudentForm extends Component
         'first_name.required'    => 'Le prénom est obligatoire.',
         'last_name.required'     => 'Le nom est obligatoire.',
         'parent_phone.required'  => 'Le téléphone du parent est obligatoire.',
+        'parent_email.email'     => 'Adresse e-mail invalide.',
         'class_room_id.required' => 'La classe est obligatoire.',
         'class_room_id.exists'   => 'Classe invalide.',
     ];
@@ -48,6 +51,7 @@ class StudentForm extends Component
             $this->last_name     = $student->last_name;
             $this->parent_phone  = $student->parent_phone ?? '';
             $this->parent_name   = $student->parent_name ?? '';
+            $this->parent_email  = $student->parent_email ?? '';
             $enrollment          = $student->currentEnrollment;
             $this->class_room_id = $enrollment?->class_room_id ?? '';
         }
@@ -62,10 +66,11 @@ class StudentForm extends Component
 
         $student = $this->student ?? new Student(['school_id' => $school->id]);
         $student->fill([
-            'first_name'   => $this->first_name,
-            'last_name'    => strtoupper($this->last_name),
-            'parent_phone' => $this->parent_phone,
-            'parent_name'  => $this->parent_name,
+            'first_name'    => $this->first_name,
+            'last_name'     => strtoupper($this->last_name),
+            'parent_phone'  => $this->parent_phone,
+            'parent_name'   => $this->parent_name,
+            'parent_email'  => $this->parent_email ?: null,
         ]);
         $student->save();
 

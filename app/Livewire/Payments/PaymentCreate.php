@@ -2,9 +2,11 @@
 
 namespace App\Livewire\Payments;
 
+use App\Mail\PaymentReceiptMail;
 use App\Models\Enrollment;
 use App\Models\Payment;
 use App\Models\Student;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 
 class PaymentCreate extends Component
@@ -86,8 +88,18 @@ class PaymentCreate extends Component
             'recorded_by'    => auth()->id(),
         ]);
 
-        $this->createdPayment = $payment->load('enrollment.student');
+        $this->createdPayment = $payment->load(['enrollment.student', 'school']);
         $this->showConfirm    = false;
+
+        // Envoyer reçu par e-mail si l'adresse du parent est renseignée
+        $parentEmail = $this->createdPayment->enrollment->student->parent_email;
+        if ($parentEmail) {
+            try {
+                Mail::to($parentEmail)->send(new PaymentReceiptMail($this->createdPayment));
+            } catch (\Throwable) {
+                // Echec mail silencieux — le paiement est quand même enregistré
+            }
+        }
     }
 
     public function newPayment(): void

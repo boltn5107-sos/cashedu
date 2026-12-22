@@ -63,6 +63,17 @@
                 </div>
             </div>
 
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    E-mail du parent
+                    <span class="text-gray-400 font-normal text-xs ml-1">— pour les reçus et rappels automatiques</span>
+                </label>
+                <input wire:model="parent_email" type="email"
+                       class="w-full rounded-xl border-gray-300 focus:ring-blue-500 py-3 px-3"
+                       placeholder="parent@email.com (facultatif)">
+                @error('parent_email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
             @if ($class_room_id)
             @php
                 $selectedClass = $classes->firstWhere('id', $class_room_id);

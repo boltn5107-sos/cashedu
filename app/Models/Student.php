@@ -11,7 +11,7 @@ class Student extends Model
 {
     protected $fillable = [
         'school_id', 'matricule', 'first_name', 'last_name',
-        'birth_date', 'parent_phone', 'parent_name', 'photo',
+        'birth_date', 'parent_phone', 'parent_name', 'parent_email', 'photo',
     ];
 
     protected $casts = ['birth_date' => 'date'];
