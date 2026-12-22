@@ -1,7 +1,7 @@
 <div class="page-transition">
 
     <div class="bg-white px-4 pt-10 pb-4 border-b border-gray-100 sticky top-0 z-10 lg:pt-6 lg:px-8">
-        <div class="lg:max-w-2xl lg:mx-auto flex items-center gap-3">
+        <div class="max-w-2xl mx-auto flex items-center gap-3">
             <a href="{{ route('students.index') }}" wire:navigate class="text-gray-400">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
@@ -12,7 +12,7 @@
     </div>
 
     <form wire:submit="save" class="px-4 py-5 space-y-4 lg:px-8 lg:py-8">
-        <div class="lg:max-w-2xl lg:mx-auto space-y-4">
+        <div class="max-w-2xl mx-auto space-y-4">
 
             <div class="bg-blue-50 rounded-xl p-3 text-xs text-blue-700">
                 Étape 1 sur 1 · 4 champs seulement

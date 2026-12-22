@@ -2,7 +2,7 @@
 
     {{-- ===== HEADER ===== --}}
     <div class="bg-blue-600 text-white px-5 pt-10 pb-16 lg:pt-8 lg:pb-10">
-        <div class="lg:max-w-6xl lg:mx-auto lg:flex lg:items-center lg:justify-between">
+        <div class="lg:flex lg:items-center lg:justify-between">
             <div>
                 <p class="text-sm text-blue-200">Bonjour,</p>
                 <h1 class="text-2xl font-bold">{{ auth()->user()->name }}</h1>
@@ -31,7 +31,7 @@
     </div>
 
     {{-- ===== CONTENU ===== --}}
-    <div class="px-4 lg:px-8 lg:max-w-6xl lg:mx-auto">
+    <div class="px-4 lg:px-8 w-full">
 
         {{-- Cartes KPI --}}
         <div class="-mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:-mt-6">

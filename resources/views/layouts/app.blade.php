@@ -93,16 +93,13 @@
 
     {{-- Contenu principal --}}
     <main class="flex-1 pb-20 lg:pb-0">
-        {{-- Mobile : centré max-w-md. Desktop : pleine largeur --}}
-        <div class="mx-auto max-w-md lg:max-w-none">
-            {{ $slot }}
-        </div>
+        {{ $slot }}
     </main>
 
     {{-- ===== BOTTOM NAV MOBILE ===== --}}
     @auth
     <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 safe-bottom z-50">
-        <div class="max-w-md mx-auto flex items-center justify-around h-16">
+        <div class="flex items-center justify-around h-16">
 
             <a href="{{ route('dashboard') }}" wire:navigate
                class="flex flex-col items-center gap-0.5 px-3 py-2 {{ request()->routeIs('dashboard') ? 'text-blue-600' : 'text-gray-400' }}">

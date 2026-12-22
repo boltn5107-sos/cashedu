@@ -1,26 +1,55 @@
 {
-    "name": "CashEdu",
+    "name": "CashEdu — Gestion Scolaire",
     "short_name": "CashEdu",
-    "description": "Gestion scolaire mobile pour écoles privées",
+    "description": "Gestion scolaire mobile pour écoles privées au Sénégal",
     "start_url": "/accueil",
+    "scope": "/",
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#2563eb",
-    "orientation": "portrait",
+    "orientation": "any",
+    "lang": "fr",
     "icons": [
         {
             "src": "/icon-192.png",
             "sizes": "192x192",
             "type": "image/png",
-            "purpose": "any maskable"
+            "purpose": "any"
+        },
+        {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
         },
         {
             "src": "/icon-512.png",
             "sizes": "512x512",
             "type": "image/png",
-            "purpose": "any maskable"
+            "purpose": "any"
+        },
+        {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
         }
     ],
-    "screenshots": [],
-    "categories": ["education", "finance", "productivity"]
+    "categories": ["education", "finance", "productivity"],
+    "shortcuts": [
+        {
+            "name": "Encaisser",
+            "short_name": "Paiement",
+            "description": "Enregistrer un paiement",
+            "url": "/encaisser",
+            "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]
+        },
+        {
+            "name": "Liste des élèves",
+            "short_name": "Élèves",
+            "description": "Voir les élèves",
+            "url": "/eleves",
+            "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]
+        }
+    ]
 }

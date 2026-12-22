@@ -2,7 +2,7 @@
 
     {{-- Header --}}
     <div class="bg-white sticky top-0 z-10 border-b border-gray-100 px-4 pt-10 pb-3 lg:pt-6 lg:px-8">
-        <div class="lg:max-w-6xl lg:mx-auto">
+        <div class="w-full">
             <div class="flex items-center justify-between mb-3">
                 <h1 class="text-xl font-bold text-gray-900">Élèves</h1>
                 <a href="{{ route('students.create') }}" wire:navigate
@@ -48,7 +48,7 @@
 
     {{-- Liste --}}
     <div class="px-4 py-3 lg:px-8 lg:py-6">
-        <div class="lg:max-w-6xl lg:mx-auto">
+        <div class="w-full">
             <p class="text-xs text-gray-400 mb-3 uppercase tracking-wide">{{ $students->total() }} élèves</p>
 
             {{-- Mobile : cartes --}}

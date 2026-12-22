@@ -1,33 +1,66 @@
-const CACHE = 'cashedu-v1';
-const OFFLINE_URLS = ['/connexion', '/offline.html'];
+const CACHE_NAME = 'cashedu-v2';
+const STATIC_ASSETS = [
+    '/offline.html',
+    '/icon-192.png',
+    '/icon-512.png',
+];
 
-self.addEventListener('install', e => {
-    e.waitUntil(
-        caches.open(CACHE).then(c => c.addAll(OFFLINE_URLS)).catch(() => {})
+self.addEventListener('install', event => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(STATIC_ASSETS))
+            .catch(() => {})
     );
     self.skipWaiting();
 });
 
-self.addEventListener('activate', e => {
-    e.waitUntil(
+self.addEventListener('activate', event => {
+    event.waitUntil(
         caches.keys().then(keys =>
-            Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+            Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
         )
     );
     self.clients.claim();
 });
 
-self.addEventListener('fetch', e => {
-    if (e.request.method !== 'GET') return;
-    if (e.request.url.includes('/livewire/')) return; // Ne pas cacher Livewire
+self.addEventListener('fetch', event => {
+    if (event.request.method !== 'GET') return;
 
-    e.respondWith(
-        fetch(e.request)
+    const url = new URL(event.request.url);
+
+    if (url.pathname.startsWith('/livewire/')) return;
+    if (url.origin !== self.location.origin) return;
+
+    // Assets statiques (CSS, JS, images) — Cache First
+    if (url.pathname.startsWith('/build/') || url.pathname.match(/\.(png|jpg|ico|svg|woff2?)$/)) {
+        event.respondWith(
+            caches.match(event.request).then(cached => {
+                if (cached) return cached;
+                return fetch(event.request).then(response => {
+                    if (response.ok) {
+                        const clone = response.clone();
+                        caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+                    }
+                    return response;
+                });
+            })
+        );
+        return;
+    }
+
+    // Pages — Network First, fallback cache puis offline
+    event.respondWith(
+        fetch(event.request)
             .then(response => {
-                const clone = response.clone();
-                caches.open(CACHE).then(c => c.put(e.request, clone)).catch(() => {});
+                if (response.ok) {
+                    const clone = response.clone();
+                    caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+                }
                 return response;
             })
-            .catch(() => caches.match(e.request))
+            .catch(() =>
+                caches.match(event.request)
+                    .then(cached => cached || caches.match('/offline.html'))
+            )
     );
 });

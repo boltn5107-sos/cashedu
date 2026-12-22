@@ -2,7 +2,7 @@
 
     {{-- Header --}}
     <div class="bg-white sticky top-0 z-10 border-b border-gray-100 px-4 pt-10 pb-4 lg:pt-6 lg:px-8">
-        <div class="lg:max-w-6xl lg:mx-auto flex items-center justify-between">
+        <div class="w-full flex items-center justify-between">
             <h1 class="text-xl font-bold text-gray-900">Finances</h1>
             <div class="flex items-center gap-3">
                 {{-- Période --}}
@@ -27,7 +27,7 @@
     </div>
 
     <div class="px-4 py-4 lg:px-8 lg:py-6">
-        <div class="lg:max-w-6xl lg:mx-auto space-y-5">
+        <div class="w-full space-y-5">
 
             {{-- Période mobile --}}
             <div class="flex gap-2 lg:hidden">

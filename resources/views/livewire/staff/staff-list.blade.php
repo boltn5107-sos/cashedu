@@ -2,7 +2,7 @@
 
     {{-- Header --}}
     <div class="bg-white sticky top-0 z-10 border-b border-gray-100 px-4 pt-10 pb-3 lg:pt-6 lg:px-8">
-        <div class="lg:max-w-6xl lg:mx-auto">
+        <div class="w-full">
             <div class="flex items-center justify-between mb-3">
                 <h1 class="text-xl font-bold text-gray-900">Personnel</h1>
                 <span class="text-sm text-gray-400">{{ now()->locale('fr')->isoFormat('MMMM YYYY') }}</span>
@@ -25,7 +25,7 @@
     </div>
 
     <div class="px-4 py-4 lg:px-8 lg:py-6">
-        <div class="lg:max-w-6xl lg:mx-auto space-y-5">
+        <div class="w-full space-y-5">
 
             {{-- Résumé masse salariale --}}
             <div class="bg-blue-600 rounded-2xl p-4 text-white lg:flex lg:items-center lg:justify-between">
