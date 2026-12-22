@@ -1,11 +1,14 @@
 <div class="page-transition">
 
     {{-- Header --}}
-    <div class="bg-white px-4 pt-10 pb-4 border-b border-gray-100 sticky top-0 z-10">
-        <h1 class="font-bold text-gray-900 text-lg">Paramètres</h1>
+    <div class="bg-white px-4 pt-10 pb-4 border-b border-gray-100 sticky top-0 z-10 lg:pt-6 lg:px-8">
+        <div class="lg:max-w-3xl lg:mx-auto">
+            <h1 class="font-bold text-gray-900 text-lg">Paramètres</h1>
+        </div>
     </div>
 
-    <div class="px-4 py-5 space-y-6">
+    <div class="px-4 py-5 space-y-6 lg:px-8 lg:py-8">
+        <div class="lg:max-w-3xl lg:mx-auto space-y-6">
 
         {{-- Infos école --}}
         <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
@@ -307,5 +310,6 @@
             </div>
         </div>
 
+        </div>{{-- /lg:max-w-3xl --}}
     </div>
 </div>

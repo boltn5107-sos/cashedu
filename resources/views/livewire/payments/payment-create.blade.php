@@ -1,7 +1,7 @@
 <div class="page-transition">
 
-    <div class="bg-white px-4 pt-10 pb-4 border-b border-gray-100 sticky top-0 z-10">
-        <div class="flex items-center gap-3">
+    <div class="bg-white px-4 pt-10 pb-4 border-b border-gray-100 sticky top-0 z-10 lg:pt-6 lg:px-8">
+        <div class="lg:max-w-2xl lg:mx-auto flex items-center gap-3">
             <a href="{{ route('dashboard') }}" wire:navigate class="text-gray-400">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
@@ -11,7 +11,7 @@
         </div>
     </div>
 
-    <div class="px-4 py-5 space-y-4">
+    <div class="px-4 py-5 space-y-4 lg:px-8 lg:py-8 lg:max-w-2xl lg:mx-auto">
 
         {{-- Reçu généré --}}
         @if ($createdPayment)
