@@ -7,6 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="CashEdu">
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="manifest" href="/manifest.json">
     <title>CashEdu — {{ $title ?? 'Gestion scolaire' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -20,12 +21,7 @@
 
     {{-- Logo --}}
     <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-100 rtl:flex-row-reverse">
-        <div class="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center">
-            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-            </svg>
-        </div>
+        <img src="/logo.svg" alt="CashEdu" class="w-9 h-9 rounded-xl flex-shrink-0">
         <div>
             <span class="font-bold text-gray-900 text-lg">CashEdu</span>
             <p class="text-xs text-gray-400 truncate max-w-[140px]">{{ auth()->user()->school?->name }}</p>
@@ -187,12 +183,7 @@
 <div id="pwa-install-banner"
      class="hidden fixed bottom-20 lg:bottom-6 left-4 right-4 lg:left-auto lg:right-6 lg:w-80 z-50
             bg-white rounded-2xl shadow-xl border border-gray-100 p-4 flex items-center gap-3">
-    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
-        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-        </svg>
-    </div>
+    <img src="/logo.svg" alt="CashEdu" class="w-10 h-10 rounded-xl flex-shrink-0">
     <div class="flex-1 min-w-0">
         <p class="text-sm font-semibold text-gray-900">Installer CashEdu</p>
         <p class="text-xs text-gray-400">Accès rapide depuis votre écran d'accueil</p>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#2563eb">
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="manifest" href="/manifest.json">
     <title>CashEdu — Gestion financière pour écoles privées</title>
     <meta name="description" content="CashEdu simplifie la gestion des frais scolaires, paiements et salaires pour les écoles privées en Afrique. Simple, rapide, sécurisé.">
@@ -14,14 +15,8 @@
 {{-- ===== NAV ===== --}}
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 bg-blue-600 rounded-xl flex items-center justify-center">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-                </svg>
-            </div>
-            <span class="font-bold text-gray-900 text-lg">CashEdu</span>
+        <div class="flex items-center">
+            <img src="/logo-full.svg" alt="CashEdu" class="h-9">
         </div>
         <div class="flex items-center gap-3">
             <a href="{{ route('login') }}" class="text-sm font-medium text-gray-600 hover:text-gray-900 hidden sm:block">
