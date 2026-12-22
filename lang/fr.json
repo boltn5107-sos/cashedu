@@ -1,0 +1,82 @@
+{
+    "nav.home":        "Accueil",
+    "nav.students":    "Élèves",
+    "nav.collect":     "Encaisser",
+    "nav.finances":    "Finances",
+    "nav.settings":    "Réglages",
+    "nav.staff":       "Personnel",
+
+    "action.save":     "Enregistrer",
+    "action.cancel":   "Annuler",
+    "action.delete":   "Supprimer",
+    "action.add":      "Ajouter",
+    "action.edit":     "Modifier",
+    "action.close":    "Fermer",
+    "action.confirm":  "Confirmer",
+    "action.search":   "Rechercher",
+    "action.send":     "Envoyer",
+    "action.logout":   "Se déconnecter",
+    "action.login":    "Se connecter",
+    "action.register": "Créer mon école",
+
+    "lang.fr": "Français",
+    "lang.ar": "العربية",
+    "lang.wo": "Wolof",
+    "lang.switch": "Langue",
+
+    "role.directeur": "Directeur",
+    "role.caissier":  "Caissier",
+    "role.lecture":   "Lecture seule",
+
+    "team.title":        "Équipe",
+    "team.invite_code":  "Code d'invitation",
+    "team.invite_hint":  "Partagez ce code avec vos collègues pour qu'ils rejoignent votre école.",
+    "team.regenerate":   "Nouveau code",
+    "team.members":      "Membres",
+    "team.no_members":   "Vous êtes seul pour l'instant.",
+    "team.remove":       "Retirer",
+    "team.join_title":   "Rejoindre une école",
+    "team.join_hint":    "Entrez le code reçu de votre directeur.",
+
+    "settings.school":   "Informations de l'école",
+    "settings.classes":  "Classes & Frais",
+    "settings.account":  "Mon compte",
+    "settings.language": "Langue de l'interface",
+
+    "students.title":    "Élèves",
+    "students.new":      "Nouvel élève",
+    "students.balance":  "Solde",
+    "students.paid":     "Payé",
+    "students.late":     "En retard",
+
+    "payment.title":     "Encaisser",
+    "payment.amount":    "Montant",
+    "payment.method":    "Méthode",
+    "payment.receipt":   "Reçu",
+
+    "finances.title":    "Finances",
+    "finances.income":   "Recettes",
+    "finances.expenses": "Dépenses",
+    "finances.balance":  "Solde",
+
+    "staff.title":       "Personnel",
+    "staff.salary":      "Salaire",
+
+    "dashboard.title":   "Accueil",
+    "dashboard.month":   "Ce mois",
+
+    "flash.saved":       "Enregistré avec succès.",
+    "flash.deleted":     "Supprimé.",
+    "flash.sent":        "Envoyé.",
+    "flash.error":       "Une erreur est survenue.",
+
+    "auth.welcome":      "Bon retour !",
+    "auth.email":        "Adresse e-mail",
+    "auth.password":     "Mot de passe",
+    "auth.name":         "Nom complet",
+    "auth.school_name":  "Nom de l'école",
+    "auth.city":         "Ville",
+    "auth.no_account":   "Pas encore de compte ?",
+    "auth.have_account": "Déjà un compte ?",
+    "auth.invite_code":  "Code d'invitation (si vous rejoignez une école existante)"
+}

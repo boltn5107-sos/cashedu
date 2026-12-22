@@ -1,0 +1,82 @@
+{
+    "nav.home":        "الرئيسية",
+    "nav.students":    "الطلاب",
+    "nav.collect":     "تحصيل",
+    "nav.finances":    "المالية",
+    "nav.settings":    "الإعدادات",
+    "nav.staff":       "الموظفون",
+
+    "action.save":     "حفظ",
+    "action.cancel":   "إلغاء",
+    "action.delete":   "حذف",
+    "action.add":      "إضافة",
+    "action.edit":     "تعديل",
+    "action.close":    "إغلاق",
+    "action.confirm":  "تأكيد",
+    "action.search":   "بحث",
+    "action.send":     "إرسال",
+    "action.logout":   "تسجيل الخروج",
+    "action.login":    "تسجيل الدخول",
+    "action.register": "إنشاء مدرستي",
+
+    "lang.fr": "Français",
+    "lang.ar": "العربية",
+    "lang.wo": "Wolof",
+    "lang.switch": "اللغة",
+
+    "role.directeur": "مدير",
+    "role.caissier":  "أمين الصندوق",
+    "role.lecture":   "قراءة فقط",
+
+    "team.title":        "الفريق",
+    "team.invite_code":  "رمز الدعوة",
+    "team.invite_hint":  "شارك هذا الرمز مع زملائك للانضمام إلى مدرستك.",
+    "team.regenerate":   "رمز جديد",
+    "team.members":      "الأعضاء",
+    "team.no_members":   "أنت وحدك في الوقت الحالي.",
+    "team.remove":       "إزالة",
+    "team.join_title":   "الانضمام إلى مدرسة",
+    "team.join_hint":    "أدخل الرمز الذي تلقيته من مديرك.",
+
+    "settings.school":   "معلومات المدرسة",
+    "settings.classes":  "الأقسام والرسوم",
+    "settings.account":  "حسابي",
+    "settings.language": "لغة الواجهة",
+
+    "students.title":    "الطلاب",
+    "students.new":      "طالب جديد",
+    "students.balance":  "الرصيد",
+    "students.paid":     "مدفوع",
+    "students.late":     "متأخر",
+
+    "payment.title":     "تحصيل",
+    "payment.amount":    "المبلغ",
+    "payment.method":    "طريقة الدفع",
+    "payment.receipt":   "إيصال",
+
+    "finances.title":    "المالية",
+    "finances.income":   "الإيرادات",
+    "finances.expenses": "المصروفات",
+    "finances.balance":  "الرصيد",
+
+    "staff.title":       "الموظفون",
+    "staff.salary":      "الراتب",
+
+    "dashboard.title":   "الرئيسية",
+    "dashboard.month":   "هذا الشهر",
+
+    "flash.saved":       "تم الحفظ بنجاح.",
+    "flash.deleted":     "تم الحذف.",
+    "flash.sent":        "تم الإرسال.",
+    "flash.error":       "حدث خطأ.",
+
+    "auth.welcome":      "مرحباً بعودتك!",
+    "auth.email":        "البريد الإلكتروني",
+    "auth.password":     "كلمة المرور",
+    "auth.name":         "الاسم الكامل",
+    "auth.school_name":  "اسم المدرسة",
+    "auth.city":         "المدينة",
+    "auth.no_account":   "ليس لديك حساب بعد؟",
+    "auth.have_account": "لديك حساب بالفعل؟",
+    "auth.invite_code":  "رمز الدعوة (للانضمام إلى مدرسة موجودة)"
+}

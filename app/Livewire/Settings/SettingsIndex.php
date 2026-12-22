@@ -6,6 +6,8 @@ use App\Models\AcademicYear;
 use App\Models\ClassRoom;
 use App\Models\FeeStructure;
 use App\Models\School;
+use App\Models\User;
+use App\Services\SmsService;
 use Livewire\Component;
 
 class SettingsIndex extends Component
@@ -31,8 +33,13 @@ class SettingsIndex extends Component
     public ?int $editingFeeId     = null;
     public int  $editingFeeAmount = 0;
 
+    // ---- Équipe ----
+    public bool    $codeCopied      = false;
+
     public function mount(): void
     {
+        abort_if(!auth()->user()->isDirecteur(), 403);
+
         $school = auth()->user()->school;
 
         $this->school_name  = $school->name;
@@ -62,7 +69,7 @@ class SettingsIndex extends Component
             'email' => $this->school_email ?: null,
         ]);
 
-        session()->flash('success_school', 'Informations de l\'école mises à jour.');
+        session()->flash('success_school', __('flash.saved'));
     }
 
     // ---- Classes ----
@@ -104,7 +111,7 @@ class SettingsIndex extends Component
         $class->feeStructures()->delete();
         $class->delete();
 
-        session()->flash('success_class', 'Classe supprimée.');
+        session()->flash('success_class', __('flash.deleted'));
     }
 
     // ---- Frais ----
@@ -144,7 +151,7 @@ class SettingsIndex extends Component
         $this->newFeeFrequency = 'mensuel';
         $this->showNewFeeForm  = false;
 
-        session()->flash('success_fee', 'Frais ajouté.');
+        session()->flash('success_fee', __('flash.saved'));
     }
 
     public function startEditFee(int $feeId): void
@@ -173,7 +180,7 @@ class SettingsIndex extends Component
         $this->editingFeeId     = null;
         $this->editingFeeAmount = 0;
 
-        session()->flash('success_fee', 'Frais mis à jour.');
+        session()->flash('success_fee', __('flash.saved'));
     }
 
     public function deleteFee(int $feeId): void
@@ -182,7 +189,67 @@ class SettingsIndex extends Component
             $q->where('school_id', auth()->user()->school_id)
         )->findOrFail($feeId)->delete();
 
-        session()->flash('success_fee', 'Frais supprimé.');
+        session()->flash('success_fee', __('flash.deleted'));
+    }
+
+    // ---- Équipe ----
+
+    public function regenerateInviteCode(): void
+    {
+        $school = auth()->user()->school;
+        $school->update(['invite_code' => School::generateInviteCode()]);
+        session()->flash('success_team', 'Nouveau code généré.');
+    }
+
+    public function updateMemberRole(int $userId, string $role): void
+    {
+        abort_if(!in_array($role, ['directeur', 'caissier', 'lecture']), 422);
+
+        $user = User::where('school_id', auth()->user()->school_id)
+            ->where('id', '!=', auth()->id())
+            ->findOrFail($userId);
+
+        $user->update(['role' => $role]);
+    }
+
+    public function removeMember(int $userId): void
+    {
+        $user = User::where('school_id', auth()->user()->school_id)
+            ->where('id', '!=', auth()->id())
+            ->findOrFail($userId);
+
+        $user->delete();
+        session()->flash('success_team', 'Membre retiré.');
+    }
+
+    // ---- Langue ----
+
+    public function setLocale(string $locale): void
+    {
+        abort_if(!in_array($locale, ['fr', 'ar', 'wo']), 422);
+        auth()->user()->update(['locale' => $locale]);
+        app()->setLocale($locale);
+    }
+
+    // ---- SMS test ----
+
+    public function testSms(): void
+    {
+        $sms   = app(SmsService::class);
+        $phone = auth()->user()->school->phone ?? null;
+
+        if (!$phone) {
+            session()->flash('error_sms_test', 'Ajoutez un numéro de téléphone à l\'école pour tester.');
+            return;
+        }
+
+        $message = "CashEdu — test SMS depuis les paramètres. Tout fonctionne !";
+
+        if ($sms->send($phone, $message)) {
+            session()->flash('success_sms_test', 'SMS de test envoyé au ' . $sms->formatPhone($phone) . '.');
+        } else {
+            session()->flash('error_sms_test', 'Échec. Vérifiez AT_API_KEY et AT_USERNAME dans .env.');
+        }
     }
 
     // ---- Année scolaire ----
@@ -200,7 +267,16 @@ class SettingsIndex extends Component
             ->orderBy('name')
             ->get();
 
-        return view('livewire.settings.settings-index', compact('classes'))
-            ->layout('layouts.app', ['title' => 'Paramètres']);
+        $members = User::where('school_id', $school->id)
+            ->where('id', '!=', auth()->id())
+            ->orderBy('name')
+            ->get();
+
+        $inviteCode     = $school->invite_code;
+        $smsReady       = app(SmsService::class)->isConfigured();
+        $mailConfigured = config('mail.mailer') !== 'log';
+
+        return view('livewire.settings.settings-index', compact('classes', 'members', 'inviteCode', 'smsReady', 'mailConfigured'))
+            ->layout('layouts.app', ['title' => __('nav.settings')]);
     }
 }

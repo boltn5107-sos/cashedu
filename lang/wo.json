@@ -1,0 +1,82 @@
+{
+    "nav.home":        "Kaw",
+    "nav.students":    "Xale yi",
+    "nav.collect":     "Fay",
+    "nav.finances":    "Xaalis",
+    "nav.settings":    "Yëgël",
+    "nav.staff":       "Liggéekat yi",
+
+    "action.save":     "Bind",
+    "action.cancel":   "Bayal",
+    "action.delete":   "Ëmb",
+    "action.add":      "Yokk",
+    "action.edit":     "Sàmm",
+    "action.close":    "Taxaw",
+    "action.confirm":  "Waaw",
+    "action.search":   "Seet",
+    "action.send":     "Yónnee",
+    "action.logout":   "Dem",
+    "action.login":    "Dugg",
+    "action.register": "Dóór sa ekol",
+
+    "lang.fr": "Français",
+    "lang.ar": "العربية",
+    "lang.wo": "Wolof",
+    "lang.switch": "Làkk",
+
+    "role.directeur": "Directeur",
+    "role.caissier":  "Caissier",
+    "role.lecture":   "Xam rekk",
+
+    "team.title":        "Réew mi",
+    "team.invite_code":  "Code bi",
+    "team.invite_hint":  "Yónnee code bi ci sa xarit yu liggéey ak yow ci ekol bi.",
+    "team.regenerate":   "Code bu bees",
+    "team.members":      "Nit ñi",
+    "team.no_members":   "Yow rekk jëkk.",
+    "team.remove":       "Ëmb",
+    "team.join_title":   "Dugg ci ekol",
+    "team.join_hint":    "Dugël code bi nga jot ci sa directeur.",
+
+    "settings.school":   "Xibaar yi ci ekol bi",
+    "settings.classes":  "Klas yi ak Xaalis",
+    "settings.account":  "Sa kont",
+    "settings.language": "Làkk bi",
+
+    "students.title":    "Xale yi",
+    "students.new":      "Xale bu bees",
+    "students.balance":  "Xaalis dëkk",
+    "students.paid":     "Fayee",
+    "students.late":     "Àddina",
+
+    "payment.title":     "Fay",
+    "payment.amount":    "Xaalis bi",
+    "payment.method":    "Jënd ak...",
+    "payment.receipt":   "Reçu",
+
+    "finances.title":    "Xaalis",
+    "finances.income":   "Xaalis dëkk",
+    "finances.expenses": "Xaalis dem",
+    "finances.balance":  "Solde",
+
+    "staff.title":       "Liggéekat yi",
+    "staff.salary":      "Liggéey xaalis",
+
+    "dashboard.title":   "Kaw",
+    "dashboard.month":   "Wiyu ji",
+
+    "flash.saved":       "Bindal na.",
+    "flash.deleted":     "Ëmbee na.",
+    "flash.sent":        "Yónnee na.",
+    "flash.error":       "Am na jafe-jafe.",
+
+    "auth.welcome":      "Dalal ak jaama!",
+    "auth.email":        "E-mail",
+    "auth.password":     "Mot de passe",
+    "auth.name":         "Sa tuur",
+    "auth.school_name":  "Tur ekol bi",
+    "auth.city":         "Dëkk bi",
+    "auth.no_account":   "Amul sa kont?",
+    "auth.have_account": "Am ngaa sa kont?",
+    "auth.invite_code":  "Code d'invitation (soo bëgg dugg ci ekol bi)"
+}

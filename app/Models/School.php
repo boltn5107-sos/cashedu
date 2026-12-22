@@ -9,7 +9,7 @@ class School extends Model
 {
     protected $fillable = [
         'name', 'city', 'address', 'phone', 'email', 'logo',
-        'subscription_plan', 'subscription_expires_at',
+        'invite_code', 'subscription_plan', 'subscription_expires_at',
     ];
 
     protected $casts = [
@@ -59,5 +59,23 @@ class School extends Model
     public function activeYear(): ?AcademicYear
     {
         return $this->academicYears()->where('is_active', true)->first();
+    }
+
+    public static function generateInviteCode(): string
+    {
+        do {
+            $code = strtoupper(\Illuminate\Support\Str::random(8));
+        } while (static::where('invite_code', $code)->exists());
+
+        return $code;
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (School $school) {
+            if (empty($school->invite_code)) {
+                $school->invite_code = static::generateInviteCode();
+            }
+        });
     }
 }

@@ -35,4 +35,22 @@ return [
         ],
     ],
 
+    // Africa's Talking — SMS pour l'Afrique
+    'africastalking' => [
+        'api_key'   => env('AT_API_KEY', ''),
+        'username'  => env('AT_USERNAME', 'sandbox'),
+        'sender_id' => env('AT_SENDER_ID', ''),
+        'env'       => env('AT_ENV', 'sandbox'), // 'sandbox' | 'production'
+    ],
+
+    // MyMemory — traduction gratuite (fr ↔ ar, etc.)
+    'mymemory' => [
+        'email' => env('MYMEMORY_EMAIL', ''), // email optionnel → 10k chars/jour au lieu de 5k
+    ],
+
+    // DeepL — traduction premium (optionnel)
+    'deepl' => [
+        'key' => env('DEEPL_API_KEY', ''),
+    ],
+
 ];

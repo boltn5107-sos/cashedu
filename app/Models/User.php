@@ -19,7 +19,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name', 'email', 'password', 'school_id', 'phone', 'role',
+        'name', 'email', 'password', 'school_id', 'phone', 'role', 'locale',
     ];
 
     /**
@@ -48,5 +48,35 @@ class User extends Authenticatable
     public function school()
     {
         return $this->belongsTo(School::class);
+    }
+
+    public function isDirecteur(): bool
+    {
+        return ($this->role ?? 'directeur') === 'directeur';
+    }
+
+    public function isCaissier(): bool
+    {
+        return $this->role === 'caissier';
+    }
+
+    public function canManageSchool(): bool
+    {
+        return $this->isDirecteur();
+    }
+
+    public function canEncaissement(): bool
+    {
+        return in_array($this->role ?? 'directeur', ['directeur', 'caissier']);
+    }
+
+    public function getRoleLabelAttribute(): string
+    {
+        return match ($this->role ?? 'directeur') {
+            'directeur' => 'Directeur',
+            'caissier'  => 'Caissier',
+            'lecture'   => 'Lecture seule',
+            default     => 'Directeur',
+        };
     }
 }

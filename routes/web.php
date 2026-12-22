@@ -61,4 +61,11 @@ Route::middleware('auth')->group(function () {
 
     // Paramètres
     Route::get('/parametres', SettingsIndex::class)->name('settings.index');
+
+    // Langue
+    Route::post('/langue', function (\Illuminate\Http\Request $request) {
+        $request->validate(['locale' => 'required|in:fr,ar,wo']);
+        auth()->user()->update(['locale' => $request->locale]);
+        return back();
+    })->name('locale.set');
 });

@@ -265,6 +265,86 @@
             @endif
         </div>
 
+        {{-- Équipe --}}
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <div class="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <div class="w-7 h-7 bg-teal-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <h2 class="font-semibold text-gray-900 text-sm">Équipe</h2>
+            </div>
+            <div class="px-4 py-4 space-y-4">
+
+                {{-- Code d'invitation --}}
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-2">Code d'invitation</label>
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 bg-gray-50 rounded-xl border border-gray-200 px-4 py-2.5 flex items-center justify-between">
+                            <span class="font-mono font-bold text-gray-900 tracking-widest text-sm">{{ $inviteCode ?? '—' }}</span>
+                            <button type="button"
+                                    onclick="navigator.clipboard.writeText('{{ $inviteCode ?? '' }}').then(() => { this.textContent = 'Copié !'; setTimeout(() => this.textContent = 'Copier', 1500); })"
+                                    class="text-xs text-blue-600 font-medium ml-3 flex-shrink-0">
+                                Copier
+                            </button>
+                        </div>
+                        <button wire:click="regenerateInviteCode"
+                                wire:confirm="Générer un nouveau code ? L'ancien ne fonctionnera plus."
+                                class="text-xs text-gray-400 hover:text-orange-500 border border-gray-200 rounded-xl px-3 py-2.5 transition-colors flex-shrink-0">
+                            Nouveau code
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1.5">Partagez ce code pour inviter des collaborateurs dans votre école.</p>
+                </div>
+
+                {{-- Membres --}}
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-2">Membres</label>
+                    @if(isset($members) && $members->isNotEmpty())
+                    <div class="divide-y divide-gray-100 rounded-xl border border-gray-200 overflow-hidden">
+                        @foreach($members as $member)
+                        <div class="flex items-center gap-3 px-4 py-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xs font-bold flex-shrink-0">
+                                {{ substr($member->name, 0, 1) }}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-gray-900 truncate">{{ $member->name }}</p>
+                                <p class="text-xs text-gray-400 truncate">{{ $member->email }}</p>
+                            </div>
+                            @if(auth()->user()->role === 'directeur' && $member->id !== auth()->id())
+                            <div class="flex items-center gap-2 flex-shrink-0">
+                                <select wire:change="updateMemberRole({{ $member->id }}, $event.target.value)"
+                                        class="text-xs rounded-lg border-gray-300 focus:ring-blue-500 py-1 px-2">
+                                    <option value="directeur" {{ ($member->role ?? 'directeur') === 'directeur' ? 'selected' : '' }}>Directeur</option>
+                                    <option value="caissier"  {{ ($member->role ?? '') === 'caissier'  ? 'selected' : '' }}>Caissier</option>
+                                    <option value="lecture"   {{ ($member->role ?? '') === 'lecture'   ? 'selected' : '' }}>Lecture seule</option>
+                                </select>
+                                <button wire:click="removeMember({{ $member->id }})"
+                                        wire:confirm="Retirer {{ $member->name }} de l'équipe ?"
+                                        class="text-red-300 hover:text-red-500 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            @else
+                            <span class="text-xs bg-gray-100 text-gray-600 font-medium px-2 py-1 rounded-full flex-shrink-0">
+                                {{ match($member->role ?? 'directeur') { 'directeur' => 'Directeur', 'caissier' => 'Caissier', 'lecture' => 'Lecture seule', default => ucfirst($member->role) } }}
+                            </span>
+                            @endif
+                        </div>
+                        @endforeach
+                    </div>
+                    @else
+                    <p class="text-sm text-gray-400 italic py-2">Vous êtes seul pour l'instant.</p>
+                    @endif
+                </div>
+
+            </div>
+        </div>
+
         {{-- Personnel --}}
         <a href="{{ route('staff.index') }}"
            class="bg-white rounded-2xl border border-gray-200 flex items-center justify-between px-4 py-4 active:bg-gray-50">
@@ -285,6 +365,131 @@
             </svg>
         </a>
 
+        {{-- Langue --}}
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <div class="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <div class="w-7 h-7 bg-orange-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                    </svg>
+                </div>
+                <h2 class="font-semibold text-gray-900 text-sm">Langue de l'interface</h2>
+            </div>
+            <div class="px-4 py-4">
+                <div class="grid grid-cols-3 gap-3">
+                    <button wire:click="setLocale('fr')"
+                            class="flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl border-2 transition-colors
+                                   {{ app()->getLocale() === 'fr' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50' }}">
+                        <span class="text-xl">🇫🇷</span>
+                        <span class="text-xs font-semibold">Français</span>
+                    </button>
+                    <button wire:click="setLocale('ar')"
+                            class="flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl border-2 transition-colors
+                                   {{ app()->getLocale() === 'ar' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50' }}">
+                        <span class="text-xl">🇸🇳</span>
+                        <span class="text-xs font-semibold">العربية</span>
+                    </button>
+                    <button wire:click="setLocale('wo')"
+                            class="flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl border-2 transition-colors
+                                   {{ app()->getLocale() === 'wo' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50' }}">
+                        <span class="text-xl">🌍</span>
+                        <span class="text-xs font-semibold">Wolof</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {{-- Notifications --}}
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <div class="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <div class="w-7 h-7 bg-pink-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                </div>
+                <h2 class="font-semibold text-gray-900 text-sm">Canaux de notification</h2>
+            </div>
+            <div class="px-4 py-4 space-y-3">
+
+                @if(session('success_sms_test'))
+                <div class="bg-green-50 text-green-700 text-sm rounded-xl px-3 py-2">{{ session('success_sms_test') }}</div>
+                @endif
+                @if(session('error_sms_test'))
+                <div class="bg-red-50 text-red-700 text-sm rounded-xl px-3 py-2">{{ session('error_sms_test') }}</div>
+                @endif
+
+                {{-- WhatsApp --}}
+                <div class="flex items-center justify-between py-2 border-b border-gray-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-green-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-800">WhatsApp</p>
+                            <p class="text-xs text-gray-400">Lien direct, sans configuration</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-green-100 text-green-700 font-semibold px-2.5 py-1 rounded-full">Actif</span>
+                </div>
+
+                {{-- Email --}}
+                <div class="flex items-center justify-between py-2 border-b border-gray-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 {{ $mailConfigured ? 'bg-blue-100' : 'bg-gray-100' }} rounded-xl flex items-center justify-center">
+                            <svg class="w-4 h-4 {{ $mailConfigured ? 'text-blue-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-800">E-mail</p>
+                            <p class="text-xs text-gray-400">
+                                @if($mailConfigured) SMTP configuré ({{ config('mail.from.address') }})
+                                @else Mode journal — configurer MAIL_MAILER dans .env
+                                @endif
+                            </p>
+                        </div>
+                    </div>
+                    @if($mailConfigured)
+                    <span class="text-xs bg-blue-100 text-blue-700 font-semibold px-2.5 py-1 rounded-full">Actif</span>
+                    @else
+                    <span class="text-xs bg-gray-100 text-gray-500 font-semibold px-2.5 py-1 rounded-full">Log</span>
+                    @endif
+                </div>
+
+                {{-- SMS --}}
+                <div class="flex items-center justify-between py-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 {{ $smsReady ? 'bg-blue-100' : 'bg-gray-100' }} rounded-xl flex items-center justify-center">
+                            <svg class="w-4 h-4 {{ $smsReady ? 'text-blue-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-800">SMS (Africa's Talking)</p>
+                            <p class="text-xs text-gray-400">
+                                @if($smsReady) Configuré — mode {{ config('services.africastalking.env', 'sandbox') }}
+                                @else Renseignez AT_API_KEY dans .env
+                                @endif
+                            </p>
+                        </div>
+                    </div>
+                    @if($smsReady)
+                    <button wire:click="testSms" wire:loading.attr="disabled"
+                            class="text-xs bg-blue-600 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-700 transition-colors flex-shrink-0">
+                        <span wire:loading.remove wire:target="testSms">Tester</span>
+                        <span wire:loading wire:target="testSms">…</span>
+                    </button>
+                    @else
+                    <span class="text-xs bg-gray-100 text-gray-400 font-semibold px-2.5 py-1 rounded-full">Non configuré</span>
+                    @endif
+                </div>
+
+            </div>
+        </div>
+
         {{-- Déconnexion --}}
         <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
             <div class="px-4 py-3 border-b border-gray-100">
@@ -297,7 +502,7 @@
                         <p class="text-xs text-gray-400">{{ auth()->user()->email }}</p>
                     </div>
                     <span class="text-xs bg-blue-100 text-blue-700 font-medium px-2 py-1 rounded-full">
-                        {{ ucfirst(auth()->user()->role ?? 'directeur') }}
+                        {{ match(auth()->user()->role ?? 'directeur') { 'directeur' => 'Directeur', 'caissier' => 'Caissier', 'lecture' => 'Lecture seule', default => ucfirst(auth()->user()->role) } }}
                     </span>
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
