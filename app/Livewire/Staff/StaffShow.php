@@ -22,6 +22,7 @@ class StaffShow extends Component
 
     public function mount(Staff $staff): void
     {
+        abort_if(!auth()->user()->isDirecteur(), 403);
         abort_if($staff->school_id !== auth()->user()->school_id, 403);
         $this->staff  = $staff->load(['salaryPayments' => fn($q) => $q->orderByDesc('paid_at')->limit(12)]);
         $this->netPaid = $staff->base_salary;
@@ -29,6 +30,7 @@ class StaffShow extends Component
 
     public function openPayForm(): void
     {
+        abort_if(!auth()->user()->isDirecteur(), 403);
         $this->netPaid         = $this->staff->base_salary;
         $this->advanceDeducted = 0;
         $this->otherDeductions = 0;
@@ -47,6 +49,7 @@ class StaffShow extends Component
 
     public function saveSalary(): void
     {
+        abort_if(!auth()->user()->isDirecteur(), 403);
         $schoolId = auth()->user()->school_id;
 
         $this->validate([

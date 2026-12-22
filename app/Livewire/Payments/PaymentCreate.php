@@ -24,6 +24,8 @@ class PaymentCreate extends Component
 
     public function mount(?Student $student = null): void
     {
+        abort_if(!auth()->user()->canEncaissement(), 403);
+
         if ($student?->exists) {
             $this->selectStudent($student->id);
         }
@@ -65,6 +67,7 @@ class PaymentCreate extends Component
 
     public function confirmPayment(): void
     {
+        abort_if(!auth()->user()->canEncaissement(), 403);
         $this->validate([
             'amount' => 'required|integer|min:1',
             'method' => 'required|in:especes,mobile_money,virement',
@@ -76,6 +79,7 @@ class PaymentCreate extends Component
 
     public function savePayment(): void
     {
+        abort_if(!auth()->user()->canEncaissement(), 403);
         if (!$this->enrollment) return;
 
         $payment = Payment::create([

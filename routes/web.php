@@ -35,32 +35,15 @@ Route::post('/deconnexion', function () {
     return redirect()->route('login');
 })->name('logout');
 
-// App (protégée)
+// ═══════════════════════════════════════════════════
+// App — tous les rôles (directeur, caissier, lecture)
+// ═══════════════════════════════════════════════════
 Route::middleware('auth')->group(function () {
 
     Route::get('/accueil', Dashboard::class)->name('dashboard');
 
-    // Élèves
+    // Élèves — consultation accessible à tous
     Route::get('/eleves', StudentList::class)->name('students.index');
-    Route::get('/eleves/nouveau', StudentForm::class)->name('students.create');
-    Route::get('/eleves/{student}', StudentShow::class)->name('students.show');
-    Route::get('/eleves/{student}/modifier', StudentForm::class)->name('students.edit');
-
-    // Paiements
-    Route::get('/encaisser', PaymentCreate::class)->name('payments.create');
-    Route::get('/encaisser/{student}', PaymentCreate::class)->name('payments.create.student');
-    Route::get('/paiements/{payment}/recu', [ReceiptController::class, 'show'])->name('payments.receipt');
-
-    // Finances
-    Route::get('/finances', FinanceIndex::class)->name('finances.index');
-    Route::get('/finances/depense', ExpenseCreate::class)->name('expenses.create');
-
-    // Personnel
-    Route::get('/personnel', StaffList::class)->name('staff.index');
-    Route::get('/personnel/{staff}', StaffShow::class)->name('staff.show');
-
-    // Paramètres
-    Route::get('/parametres', SettingsIndex::class)->name('settings.index');
 
     // Langue
     Route::post('/langue', function (\Illuminate\Http\Request $request) {
@@ -68,4 +51,59 @@ Route::middleware('auth')->group(function () {
         auth()->user()->update(['locale' => $request->locale]);
         return back();
     })->name('locale.set');
+});
+
+// ═══════════════════════════════════════════════════
+// Directeur + Caissier — écriture et finances
+// IMPORTANT : routes statiques (/eleves/nouveau) AVANT
+// les routes paramétrées (/eleves/{student}) pour éviter
+// que le route model binding capte "nouveau" comme un ID.
+// ═══════════════════════════════════════════════════
+Route::middleware(['auth', 'role:directeur,caissier'])->group(function () {
+
+    // Élèves — routes statiques d'abord
+    Route::get('/eleves/nouveau', StudentForm::class)->name('students.create');
+
+    // Paiements
+    Route::get('/encaisser', PaymentCreate::class)->name('payments.create');
+    Route::get('/encaisser/{student}', PaymentCreate::class)->name('payments.create.student')
+        ->whereNumber('student');
+    Route::get('/paiements/{payment}/recu', [ReceiptController::class, 'show'])->name('payments.receipt')
+        ->whereNumber('payment');
+
+    // Finances — lecture
+    Route::get('/finances', FinanceIndex::class)->name('finances.index');
+});
+
+// ═══════════════════════════════════════════════════
+// Routes paramétrées élèves — après les statiques
+// ═══════════════════════════════════════════════════
+Route::middleware('auth')->group(function () {
+
+    // Contrainte ->whereNumber() : seuls les IDs numériques matchent,
+    // "nouveau" ou "modifier" ne seront jamais capturés ici.
+    Route::get('/eleves/{student}', StudentShow::class)->name('students.show')
+        ->whereNumber('student');
+
+    Route::middleware('role:directeur,caissier')->group(function () {
+        Route::get('/eleves/{student}/modifier', StudentForm::class)->name('students.edit')
+            ->whereNumber('student');
+    });
+});
+
+// ═══════════════════════════════════════════════════
+// Directeur uniquement — administration complète
+// ═══════════════════════════════════════════════════
+Route::middleware(['auth', 'role:directeur'])->group(function () {
+
+    // Dépenses
+    Route::get('/finances/depense', ExpenseCreate::class)->name('expenses.create');
+
+    // Personnel & salaires
+    Route::get('/personnel', StaffList::class)->name('staff.index');
+    Route::get('/personnel/{staff}', StaffShow::class)->name('staff.show')
+        ->whereNumber('staff');
+
+    // Paramètres
+    Route::get('/parametres', SettingsIndex::class)->name('settings.index');
 });

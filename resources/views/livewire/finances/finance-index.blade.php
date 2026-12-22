@@ -15,6 +15,7 @@
                     </button>
                     @endforeach
                 </div>
+                @if(auth()->user()->isDirecteur())
                 <a href="{{ route('expenses.create') }}" wire:navigate
                    class="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -22,6 +23,7 @@
                     </svg>
                     <span class="hidden lg:inline">Nouvelle dépense</span>
                 </a>
+                @endif
             </div>
         </div>
     </div>
@@ -91,7 +93,9 @@
                     <div class="bg-white rounded-2xl border border-gray-100 p-5">
                         <div class="flex items-center justify-between mb-4">
                             <p class="text-sm font-semibold text-gray-900">Dernières dépenses</p>
+                            @if(auth()->user()->isDirecteur())
                             <a href="{{ route('expenses.create') }}" wire:navigate class="text-xs text-blue-600 font-medium hover:underline">+ Ajouter</a>
+                            @endif
                         </div>
                         <div class="divide-y divide-gray-50">
                             @forelse ($recentExpenses as $e)

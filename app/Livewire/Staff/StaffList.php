@@ -12,6 +12,7 @@ class StaffList extends Component
 
     public function render()
     {
+        abort_if(!auth()->user()->isDirecteur(), 403);
         $school = auth()->user()->school;
         $period = now()->format('Y-m');
 

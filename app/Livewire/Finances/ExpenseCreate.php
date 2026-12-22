@@ -16,6 +16,7 @@ class ExpenseCreate extends Component
 
     public function mount(): void
     {
+        abort_if(!auth()->user()->isDirecteur(), 403);
         $this->spent_at = now()->toDateString();
     }
 
@@ -41,6 +42,7 @@ class ExpenseCreate extends Component
 
     public function save(): void
     {
+        abort_if(!auth()->user()->isDirecteur(), 403);
         $this->validate();
 
         Expense::create([

@@ -12,6 +12,7 @@ class FinanceIndex extends Component
 
     public function render()
     {
+        abort_if(!auth()->user()->canEncaissement(), 403);
         $school = auth()->user()->school;
         $now    = now();
 

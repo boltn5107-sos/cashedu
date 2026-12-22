@@ -27,6 +27,7 @@ class StudentShow extends Component
 
     public function sendReminder(): void
     {
+        abort_if(!auth()->user()->canEncaissement(), 403);
         $enrollment = $this->student->currentEnrollment?->load([
             'classRoom.feeStructures', 'payments', 'academicYear', 'student.school'
         ]);
@@ -53,6 +54,7 @@ class StudentShow extends Component
 
     public function sendSmsReminder(): void
     {
+        abort_if(!auth()->user()->canEncaissement(), 403);
         $enrollment = $this->student->currentEnrollment?->load(['classRoom.feeStructures', 'payments']);
 
         if (!$enrollment || $enrollment->balance() <= 0) {

@@ -43,6 +43,8 @@ class StudentForm extends Component
 
     public function mount(?Student $student = null): void
     {
+        abort_if(!auth()->user()->canEncaissement(), 403);
+
         if ($student?->exists) {
             abort_if($student->school_id !== auth()->user()->school_id, 403);
 
@@ -59,6 +61,7 @@ class StudentForm extends Component
 
     public function save(): void
     {
+        abort_if(!auth()->user()->canEncaissement(), 403);
         $this->validate();
 
         $school = auth()->user()->school;

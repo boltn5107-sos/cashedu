@@ -5,6 +5,7 @@
         <div class="w-full">
             <div class="flex items-center justify-between mb-3">
                 <h1 class="text-xl font-bold text-gray-900">Élèves</h1>
+                @if(auth()->user()->canEncaissement())
                 <a href="{{ route('students.create') }}" wire:navigate
                    class="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -12,6 +13,7 @@
                     </svg>
                     <span class="hidden lg:inline">Nouvel élève</span>
                 </a>
+                @endif
             </div>
 
             <div class="lg:flex lg:items-center lg:gap-4">
