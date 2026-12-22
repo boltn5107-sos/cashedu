@@ -12,55 +12,42 @@ class Dashboard extends Component
 {
     public function render()
     {
-        $school   = auth()->user()->school;
-        $year     = $school?->activeYear();
-        $now      = now();
-        $month    = $now->month;
-        $yearNum  = $now->year;
+        $school  = auth()->user()->school;
+        $year    = $school?->activeYear();
+        $now     = now();
+        $period  = $now->format('Y-m');
 
-        // Recettes du mois
+        // Recettes & dépenses du mois — 2 requêtes agrégées, pas de boucle
         $collected = Payment::where('school_id', $school?->id)
-            ->whereYear('paid_at', $yearNum)
-            ->whereMonth('paid_at', $month)
+            ->whereYear('paid_at', $now->year)->whereMonth('paid_at', $now->month)
             ->sum('amount');
 
-        // Dépenses du mois
         $expenses = Expense::where('school_id', $school?->id)
-            ->whereYear('spent_at', $yearNum)
-            ->whereMonth('spent_at', $month)
+            ->whereYear('spent_at', $now->year)->whereMonth('spent_at', $now->month)
             ->sum('amount');
 
-        // Total attendu (somme des frais annuels de tous les élèves inscrits)
-        $expected = 0;
+        $totalPaid = Payment::where('school_id', $school?->id)
+            ->whereYear('paid_at', $now->year)
+            ->sum('amount');
+
+        // Un seul chargement des inscriptions avec toutes les relations nécessaires
+        $expected   = 0;
+        $lateCount  = 0;
+        $lateAmount = 0;
+
         if ($year) {
             $enrollments = Enrollment::where('academic_year_id', $year->id)
-                ->with('classRoom.feeStructures')
+                ->with(['classRoom.feeStructures', 'payments'])
                 ->get();
-            foreach ($enrollments as $enrollment) {
-                foreach ($enrollment->classRoom->feeStructures as $fee) {
+
+            foreach ($enrollments as $e) {
+                foreach ($e->classRoom->feeStructures as $fee) {
                     $expected += match ($fee->frequency) {
                         'mensuel'     => $fee->amount * 10,
                         'trimestriel' => $fee->amount * 3,
                         default       => $fee->amount,
                     };
                 }
-            }
-        }
-
-        // Total payé sur l'année
-        $totalPaid = Payment::where('school_id', $school?->id)
-            ->whereYear('paid_at', $yearNum)
-            ->sum('amount');
-
-        $remaining = max(0, $expected - $totalPaid);
-        $percent   = $expected > 0 ? min(100, round(($totalPaid / $expected) * 100)) : 0;
-
-        // Élèves en retard (ont un solde positif)
-        $lateCount = 0;
-        $lateAmount = 0;
-        if ($year) {
-            foreach (Enrollment::where('academic_year_id', $year->id)
-                ->with(['classRoom.feeStructures', 'payments'])->get() as $e) {
                 $balance = $e->balance();
                 if ($balance > 0) {
                     $lateCount++;
@@ -69,24 +56,28 @@ class Dashboard extends Component
             }
         }
 
-        // Salaires à payer ce mois
-        $period = $now->format('Y-m');
-        $staffToPay = Staff::where('school_id', $school?->id)
-            ->where('status', 'actif')
-            ->get()
-            ->filter(fn($s) => $s->currentMonthStatus($period) !== 'paye')
-            ->count();
+        $remaining = max(0, $expected - $totalPaid);
+        $percent   = $expected > 0 ? min(100, round(($totalPaid / $expected) * 100)) : 0;
 
-        $staffRemaining = Staff::where('school_id', $school?->id)
+        // Personnel : un seul chargement avec les paiements du mois pré-chargés
+        $staffList = Staff::where('school_id', $school?->id)
             ->where('status', 'actif')
-            ->get()
-            ->sum(function ($s) use ($period) {
-                $payment = $s->salaryPayments()->where('period', $period)->first();
-                return $payment ? max(0, $s->base_salary - $payment->advance_deducted - $payment->other_deductions - $payment->net_paid) : $s->base_salary;
-            });
+            ->with(['salaryPayments' => fn($q) => $q->where('period', $period)])
+            ->get();
+
+        $staffToPay = $staffList->filter(function ($s) use ($period) {
+            $p = $s->salaryPayments->first();
+            if (!$p) return true;
+            return $p->net_paid < $s->base_salary;
+        })->count();
+
+        $staffRemaining = $staffList->sum(function ($s) {
+            $p = $s->salaryPayments->first();
+            return $p ? max(0, $s->base_salary - $p->net_paid) : $s->base_salary;
+        });
 
         return view('livewire.dashboard', compact(
-            'school', 'collected', 'expenses', 'expected',
+            'collected', 'expenses', 'expected',
             'totalPaid', 'remaining', 'percent',
             'lateCount', 'lateAmount', 'staffToPay', 'staffRemaining'
         ))->layout('layouts.app', ['title' => 'Accueil']);

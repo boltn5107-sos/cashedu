@@ -15,8 +15,12 @@ use App\Livewire\Staff\StaffShow;
 use App\Http\Controllers\ReceiptController;
 use App\Livewire\Settings\SettingsIndex;
 
-// Redirection racine
-Route::get('/', fn() => redirect()->route('dashboard'));
+// Landing page — guests see marketing, auth users go to app
+Route::get('/', function () {
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : view('landing');
+})->name('home');
 
 // Auth
 Route::middleware('guest')->group(function () {
