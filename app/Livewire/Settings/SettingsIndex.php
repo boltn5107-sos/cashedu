@@ -1,0 +1,206 @@
+<?php
+
+namespace App\Livewire\Settings;
+
+use App\Models\AcademicYear;
+use App\Models\ClassRoom;
+use App\Models\FeeStructure;
+use App\Models\School;
+use Livewire\Component;
+
+class SettingsIndex extends Component
+{
+    // ---- École ----
+    public string $school_name  = '';
+    public string $school_city  = '';
+    public string $school_phone = '';
+    public string $school_email = '';
+
+    // ---- Nouvelle classe ----
+    public string $newClassName = '';
+
+    // ---- Nouveaux frais ----
+    public string $newFeeClassId   = '';
+    public string $newFeeLabel     = '';
+    public int    $newFeeAmount    = 0;
+    public string $newFeeFrequency = 'mensuel';
+
+    // ---- UI state ----
+    public bool $showNewClassForm = false;
+    public bool $showNewFeeForm   = false;
+    public ?int $editingFeeId     = null;
+    public int  $editingFeeAmount = 0;
+
+    public function mount(): void
+    {
+        $school = auth()->user()->school;
+
+        $this->school_name  = $school->name;
+        $this->school_city  = $school->city ?? '';
+        $this->school_phone = $school->phone ?? '';
+        $this->school_email = $school->email ?? '';
+    }
+
+    // ---- École ----
+
+    public function saveSchool(): void
+    {
+        $this->validate([
+            'school_name'  => 'required|string|max:150',
+            'school_city'  => 'nullable|string|max:100',
+            'school_phone' => 'nullable|string|max:30',
+            'school_email' => 'nullable|email|max:150',
+        ], [
+            'school_name.required' => 'Le nom de l\'école est obligatoire.',
+            'school_email.email'   => 'L\'adresse email est invalide.',
+        ]);
+
+        auth()->user()->school->update([
+            'name'  => $this->school_name,
+            'city'  => $this->school_city ?: null,
+            'phone' => $this->school_phone ?: null,
+            'email' => $this->school_email ?: null,
+        ]);
+
+        session()->flash('success_school', 'Informations de l\'école mises à jour.');
+    }
+
+    // ---- Classes ----
+
+    public function addClass(): void
+    {
+        $this->validate(
+            ['newClassName' => 'required|string|max:50'],
+            ['newClassName.required' => 'Le nom de la classe est obligatoire.']
+        );
+
+        $school = auth()->user()->school;
+
+        $exists = ClassRoom::where('school_id', $school->id)
+            ->whereRaw('LOWER(name) = ?', [strtolower($this->newClassName)])
+            ->exists();
+
+        if ($exists) {
+            $this->addError('newClassName', 'Cette classe existe déjà.');
+            return;
+        }
+
+        ClassRoom::create(['school_id' => $school->id, 'name' => $this->newClassName]);
+
+        $this->newClassName    = '';
+        $this->showNewClassForm = false;
+        session()->flash('success_class', 'Classe créée.');
+    }
+
+    public function deleteClass(int $classId): void
+    {
+        $class = ClassRoom::where('school_id', auth()->user()->school_id)->findOrFail($classId);
+
+        if ($class->enrollments()->exists()) {
+            session()->flash('error_class', 'Impossible de supprimer une classe avec des élèves.');
+            return;
+        }
+
+        $class->feeStructures()->delete();
+        $class->delete();
+
+        session()->flash('success_class', 'Classe supprimée.');
+    }
+
+    // ---- Frais ----
+
+    public function addFee(): void
+    {
+        $schoolId = auth()->user()->school_id;
+
+        $this->validate([
+            'newFeeClassId'   => "required|exists:class_rooms,id,school_id,{$schoolId}",
+            'newFeeLabel'     => 'required|string|max:100',
+            'newFeeAmount'    => 'required|integer|min:1',
+            'newFeeFrequency' => 'required|in:mensuel,trimestriel,annuel',
+        ], [
+            'newFeeClassId.required'   => 'La classe est obligatoire.',
+            'newFeeClassId.exists'     => 'Classe invalide.',
+            'newFeeLabel.required'     => 'Le libellé est obligatoire.',
+            'newFeeAmount.required'    => 'Le montant est obligatoire.',
+            'newFeeAmount.min'         => 'Le montant doit être supérieur à 0.',
+            'newFeeFrequency.required' => 'La fréquence est obligatoire.',
+        ]);
+
+        $school = auth()->user()->school;
+        $year   = $school->activeYear();
+
+        FeeStructure::create([
+            'class_room_id'    => $this->newFeeClassId,
+            'academic_year_id' => $year?->id,
+            'label'            => $this->newFeeLabel,
+            'amount'           => $this->newFeeAmount,
+            'frequency'        => $this->newFeeFrequency,
+        ]);
+
+        $this->newFeeClassId   = '';
+        $this->newFeeLabel     = '';
+        $this->newFeeAmount    = 0;
+        $this->newFeeFrequency = 'mensuel';
+        $this->showNewFeeForm  = false;
+
+        session()->flash('success_fee', 'Frais ajouté.');
+    }
+
+    public function startEditFee(int $feeId): void
+    {
+        $fee = FeeStructure::whereHas('classRoom', fn($q) =>
+            $q->where('school_id', auth()->user()->school_id)
+        )->findOrFail($feeId);
+
+        $this->editingFeeId     = $feeId;
+        $this->editingFeeAmount = $fee->amount;
+    }
+
+    public function saveFee(): void
+    {
+        $this->validate(
+            ['editingFeeAmount' => 'required|integer|min:1'],
+            ['editingFeeAmount.min' => 'Le montant doit être supérieur à 0.']
+        );
+
+        $fee = FeeStructure::whereHas('classRoom', fn($q) =>
+            $q->where('school_id', auth()->user()->school_id)
+        )->findOrFail($this->editingFeeId);
+
+        $fee->update(['amount' => $this->editingFeeAmount]);
+
+        $this->editingFeeId     = null;
+        $this->editingFeeAmount = 0;
+
+        session()->flash('success_fee', 'Frais mis à jour.');
+    }
+
+    public function deleteFee(int $feeId): void
+    {
+        FeeStructure::whereHas('classRoom', fn($q) =>
+            $q->where('school_id', auth()->user()->school_id)
+        )->findOrFail($feeId)->delete();
+
+        session()->flash('success_fee', 'Frais supprimé.');
+    }
+
+    // ---- Année scolaire ----
+
+    public function getActiveYearProperty(): ?AcademicYear
+    {
+        return auth()->user()->school->activeYear();
+    }
+
+    public function render()
+    {
+        $school  = auth()->user()->school;
+        $classes = ClassRoom::where('school_id', $school->id)
+            ->with(['feeStructures' => fn($q) => $q->where('academic_year_id', $this->activeYear?->id)])
+            ->orderBy('name')
+            ->get();
+
+        return view('livewire.settings.settings-index', compact('classes'))
+            ->layout('layouts.app', ['title' => 'Paramètres']);
+    }
+}
