@@ -126,17 +126,21 @@
         <div class="grid sm:grid-cols-2 gap-4">
             @php
             $pains = [
-                ['icon' => '📋', 'text' => 'Cahiers de caisse illisibles, erreurs de calcul, perte de reçus papier'],
-                ['icon' => '📞', 'text' => 'Parents qui appellent pour savoir combien ils doivent — vous cherchez dans vos cahiers'],
-                ['icon' => '😰', 'text' => 'Fin du mois : impossible de savoir combien d\'élèves ont payé, combien restent dus'],
-                ['icon' => '🗂️', 'text' => 'Dossiers élèves éparpillés, historique des paiements introuvable'],
-                ['icon' => '💸', 'text' => 'Dépenses non suivies, budget dépassé sans s\'en rendre compte'],
-                ['icon' => '👥', 'text' => 'Salaires du personnel calculés à la main, risque d\'erreurs et de conflits'],
+                ['icon' => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', 'text' => 'Cahiers de caisse illisibles, erreurs de calcul, perte de reçus papier'],
+                ['icon' => 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z', 'text' => 'Parents qui appellent pour savoir combien ils doivent — vous cherchez dans vos cahiers'],
+                ['icon' => 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'text' => 'Fin du mois : impossible de savoir combien d\'élèves ont payé, combien restent dus'],
+                ['icon' => 'M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z', 'text' => 'Dossiers élèves éparpillés, historique des paiements introuvable'],
+                ['icon' => 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'text' => 'Dépenses non suivies, budget dépassé sans s\'en rendre compte'],
+                ['icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', 'text' => 'Salaires du personnel calculés à la main, risque d\'erreurs et de conflits'],
             ];
             @endphp
             @foreach ($pains as $p)
             <div class="flex items-start gap-3 bg-white border border-red-100 rounded-2xl p-4">
-                <span class="text-2xl flex-shrink-0">{{ $p['icon'] }}</span>
+                <div class="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $p['icon'] }}"/>
+                    </svg>
+                </div>
                 <p class="text-sm text-gray-700 leading-relaxed">{{ $p['text'] }}</p>
             </div>
             @endforeach
@@ -299,15 +303,18 @@
         <div class="grid md:grid-cols-3 gap-6 items-start">
 
             {{-- Gratuit --}}
-            <div class="bg-white border border-gray-200 rounded-2xl p-6">
-                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">Gratuit</p>
+            <div class="bg-white border-2 border-green-200 rounded-2xl p-6 relative">
+                <div class="absolute -top-3 left-6 bg-green-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                    30 jours offerts
+                </div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">Essai gratuit</p>
                 <div class="flex items-end gap-1 mb-1">
                     <span class="text-4xl font-extrabold text-gray-900">0</span>
                     <span class="text-lg font-semibold text-gray-500 mb-1">FCFA</span>
                 </div>
-                <p class="text-xs text-gray-400 mb-6">Pour tester l'application</p>
+                <p class="text-xs text-gray-400 mb-6">Toutes les fonctionnalités Pro pendant 30 jours</p>
                 <ul class="space-y-3 mb-8">
-                    @foreach (['1 classe', '20 élèves max', 'Encaissements illimités', 'Tableau de bord', 'Reçus PDF'] as $item)
+                    @foreach (['Classes & élèves illimités', 'Encaissements illimités', 'Suivi des salaires', 'Gestion des dépenses', 'Reçus PDF par WhatsApp', 'Installation PWA mobile'] as $item)
                     <li class="flex items-center gap-2 text-sm text-gray-700">
                         <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
@@ -317,7 +324,7 @@
                     @endforeach
                 </ul>
                 <a href="{{ route('register') }}"
-                   class="block w-full text-center border border-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl hover:bg-gray-50 transition-colors text-sm">
+                   class="block w-full text-center bg-green-500 hover:bg-green-600 text-white font-semibold py-2.5 rounded-xl transition-colors text-sm">
                     Commencer gratuitement
                 </a>
             </div>

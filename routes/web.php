@@ -14,6 +14,7 @@ use App\Livewire\Staff\StaffList;
 use App\Livewire\Staff\StaffShow;
 use App\Http\Controllers\ReceiptController;
 use App\Livewire\Settings\SettingsIndex;
+use App\Livewire\Admin\AdminDashboard;
 
 // Landing page — guests see marketing, auth users go to app
 Route::get('/', function () {
@@ -106,4 +107,11 @@ Route::middleware(['auth', 'role:directeur'])->group(function () {
 
     // Paramètres
     Route::get('/parametres', SettingsIndex::class)->name('settings.index');
+});
+
+// ═══════════════════════════════════════════════════
+// Super Admin — accès réservé à ADMIN_EMAIL dans .env
+// ═══════════════════════════════════════════════════
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', AdminDashboard::class)->name('dashboard');
 });
