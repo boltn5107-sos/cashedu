@@ -15,6 +15,7 @@ use App\Models\Student;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class DemoSeeder extends Seeder
@@ -44,7 +45,7 @@ class DemoSeeder extends Seeder
             'label'     => '2026-2027',
             'starts_at' => '2026-09-01',
             'ends_at'   => '2027-07-31',
-            'is_active' => true,
+            'is_active' => DB::raw('true'),
         ]);
 
         // Classes
@@ -152,7 +153,7 @@ class DemoSeeder extends Seeder
             'school_id'  => $school->id,
             'name'       => $c[0],
             'color'      => $c[1],
-            'is_default' => true,
+            'is_default' => DB::raw('true'),
         ]));
 
         // Dépenses des 3 derniers mois

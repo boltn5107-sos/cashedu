@@ -28,9 +28,9 @@ class StudentList extends Component
         $query = Student::where('school_id', $school?->id)
             ->when($this->search, fn($q) =>
                 $q->where(fn($q2) =>
-                    $q2->where('first_name', 'like', "%{$this->search}%")
-                       ->orWhere('last_name',  'like', "%{$this->search}%")
-                       ->orWhere('matricule',  'like', "%{$this->search}%")
+                    $q2->where('first_name', 'ilike', "%{$this->search}%")
+                       ->orWhere('last_name',  'ilike', "%{$this->search}%")
+                       ->orWhere('matricule',  'ilike', "%{$this->search}%")
                 )
             )
             ->with(['enrollments' => fn($q) =>

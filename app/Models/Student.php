@@ -29,7 +29,7 @@ class Student extends Model
     public function currentEnrollment(): HasOne
     {
         return $this->hasOne(Enrollment::class)
-            ->whereHas('academicYear', fn($q) => $q->where('is_active', true));
+            ->whereHas('academicYear', fn($q) => $q->whereRaw('"is_active" = true'));
     }
 
     public function getFullNameAttribute(): string

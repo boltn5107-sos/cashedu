@@ -7,6 +7,7 @@ use App\Models\ExpenseCategory;
 use App\Models\School;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
 
@@ -57,11 +58,11 @@ class Register extends Component
             'label'     => $year . '-' . ($year + 1),
             'starts_at' => $year . '-09-01',
             'ends_at'   => ($year + 1) . '-07-31',
-            'is_active' => true,
+            'is_active' => DB::raw('true'),
         ]);
 
         foreach (['Salaires', 'Fournitures', 'Transport', 'Eau et électricité', 'Maintenance', 'Autres'] as $cat) {
-            ExpenseCategory::create(['school_id' => $school->id, 'name' => $cat, 'is_default' => true]);
+            ExpenseCategory::create(['school_id' => $school->id, 'name' => $cat, 'is_default' => DB::raw('true')]);
         }
 
         Auth::login($user);

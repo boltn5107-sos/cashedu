@@ -40,8 +40,8 @@ class PaymentCreate extends Component
 
         return Student::where('school_id', $school->id)
             ->where(fn($q) =>
-                $q->where('first_name', 'like', "%{$this->search}%")
-                  ->orWhere('last_name',  'like', "%{$this->search}%")
+                $q->where('first_name', 'ilike', "%{$this->search}%")
+                  ->orWhere('last_name',  'ilike', "%{$this->search}%")
             )
             ->with(['enrollments' => fn($q) => $q->where('academic_year_id', $year?->id)
                 ->with(['classRoom', 'payments', 'classRoom.feeStructures'])])

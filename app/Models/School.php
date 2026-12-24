@@ -58,7 +58,7 @@ class School extends Model
 
     public function activeYear(): ?AcademicYear
     {
-        return $this->academicYears()->where('is_active', true)->first();
+        return $this->academicYears()->whereRaw('"is_active" = true')->first();
     }
 
     public static function generateInviteCode(): string
