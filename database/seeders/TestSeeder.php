@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\AcademicYear;
+use App\Models\ClassRoom;
 use App\Models\School;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class TestSeeder extends Seeder
@@ -23,21 +26,9 @@ class TestSeeder extends Seeder
         );
 
         $users = [
-            [
-                'name'      => 'Directeur Démo',
-                'email'     => 'directeur@cashedu.sn',
-                'role'      => 'directeur',
-            ],
-            [
-                'name'      => 'Caissier Démo',
-                'email'     => 'caissier@cashedu.sn',
-                'role'      => 'caissier',
-            ],
-            [
-                'name'      => 'Lecteur Démo',
-                'email'     => 'lecture@cashedu.sn',
-                'role'      => 'lecture',
-            ],
+            ['name' => 'Directeur Démo',  'email' => 'directeur@cashedu.sn', 'role' => 'directeur'],
+            ['name' => 'Caissier Démo',   'email' => 'caissier@cashedu.sn',  'role' => 'caissier'],
+            ['name' => 'Lecteur Démo',    'email' => 'lecture@cashedu.sn',   'role' => 'lecture'],
         ];
 
         foreach ($users as $data) {
@@ -61,5 +52,23 @@ class TestSeeder extends Seeder
                 'role'     => 'directeur',
             ]
         );
+
+        // Année scolaire active
+        $year = AcademicYear::firstOrCreate(
+            ['school_id' => $school->id, 'label' => '2026-2027'],
+            [
+                'starts_at' => '2026-09-01',
+                'ends_at'   => '2027-07-31',
+                'is_active' => DB::raw('true'),
+            ]
+        );
+
+        // Classes de base
+        $classes = ['CI', 'CP', 'CE1', 'CE2', 'CM1', 'CM2'];
+        foreach ($classes as $name) {
+            ClassRoom::firstOrCreate(
+                ['school_id' => $school->id, 'name' => $name]
+            );
+        }
     }
 }

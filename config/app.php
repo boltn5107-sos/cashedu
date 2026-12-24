@@ -95,6 +95,8 @@ return [
     |
     */
 
+    'admin_email' => env('ADMIN_EMAIL'),
+
     'cipher' => 'AES-256-CBC',
 
     'key' => env('APP_KEY'),

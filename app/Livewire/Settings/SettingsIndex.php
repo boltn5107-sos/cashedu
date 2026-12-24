@@ -99,6 +99,29 @@ class SettingsIndex extends Component
         session()->flash('success_class', 'Classe créée.');
     }
 
+    public const PRESET_CLASSES = [
+        'CI', 'CP', 'CE1', 'CE2', 'CM1', 'CM2',
+        '6e', '5e', '4e', '3e', '2nde', '1ère', 'Terminale',
+    ];
+
+    public function addPresetClass(string $name): void
+    {
+        abort_if(!auth()->user()->isDirecteur(), 403);
+        abort_if(!in_array($name, self::PRESET_CLASSES, true), 422);
+
+        $school = auth()->user()->school;
+        $exists = ClassRoom::where('school_id', $school->id)
+            ->whereRaw('LOWER(name) = ?', [mb_strtolower($name)])
+            ->exists();
+
+        if (!$exists) {
+            ClassRoom::create(['school_id' => $school->id, 'name' => $name]);
+            session()->flash('success_class', "Classe {$name} ajoutée.");
+        } else {
+            session()->flash('success_class', "La classe {$name} existe déjà.");
+        }
+    }
+
     public function deleteClass(int $classId): void
     {
         $class = ClassRoom::where('school_id', auth()->user()->school_id)->findOrFail($classId);

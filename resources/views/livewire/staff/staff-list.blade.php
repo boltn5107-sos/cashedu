@@ -5,7 +5,13 @@
         <div class="w-full">
             <div class="flex items-center justify-between mb-3">
                 <h1 class="text-xl font-bold text-gray-900">Personnel</h1>
-                <span class="text-sm text-gray-400">{{ now()->locale('fr')->isoFormat('MMMM YYYY') }}</span>
+                <a href="{{ route('staff.create') }}" wire:navigate
+                   class="flex items-center gap-1 bg-blue-600 text-white text-xs font-semibold px-3 py-2 rounded-xl">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Ajouter
+                </a>
             </div>
             <div class="lg:flex lg:items-center lg:gap-4">
                 <input wire:model.live.debounce.300ms="search" type="search"
@@ -52,8 +58,9 @@
             {{-- Mobile : cartes --}}
             <div class="space-y-2 lg:hidden">
                 @forelse ($staffList as $member)
+                <div class="flex items-center bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                 <a href="{{ route('staff.show', $member) }}" wire:navigate
-                   class="flex items-center justify-between bg-white rounded-2xl p-4 border border-gray-100 shadow-sm active:bg-gray-50">
+                   class="flex flex-1 items-center justify-between p-4 active:bg-gray-50">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold text-sm">
                             {{ $member->initials }}
@@ -71,6 +78,13 @@
                         </span>
                     </div>
                 </a>
+                <a href="{{ route('staff.edit', $member) }}" wire:navigate
+                   class="px-3 border-l border-gray-100 text-gray-400 flex items-center self-stretch hover:text-blue-600 hover:bg-gray-50">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                </a>
+                </div>
                 @empty
                 <div class="text-center py-12 text-gray-400 text-sm">Aucun membre du personnel</div>
                 @endforelse
@@ -115,8 +129,12 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3">
-                                <a href="{{ route('staff.show', $member) }}" wire:navigate
-                                   class="text-blue-600 hover:underline text-xs font-medium">Voir →</a>
+                                <div class="flex items-center gap-3">
+                                    <a href="{{ route('staff.show', $member) }}" wire:navigate
+                                       class="text-blue-600 hover:underline text-xs font-medium">Voir</a>
+                                    <a href="{{ route('staff.edit', $member) }}" wire:navigate
+                                       class="text-gray-400 hover:text-gray-600 text-xs font-medium">Modifier</a>
+                                </div>
                             </td>
                         </tr>
                         @empty

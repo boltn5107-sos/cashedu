@@ -142,6 +142,28 @@
             </div>
             @endif
 
+            {{-- Niveaux courants — chips rapides --}}
+            @php
+                $existingLower = $classes->pluck('name')->map(fn($n) => mb_strtolower($n))->toArray();
+                $available = array_values(array_filter(
+                    \App\Livewire\Settings\SettingsIndex::PRESET_CLASSES,
+                    fn($p) => !in_array(mb_strtolower($p), $existingLower)
+                ));
+            @endphp
+            @if(!empty($available))
+            <div class="px-4 py-3 border-b border-gray-100">
+                <p class="text-xs text-gray-400 mb-2">Ajouter un niveau :</p>
+                <div class="flex flex-wrap gap-1.5">
+                    @foreach($available as $preset)
+                    <button wire:click="addPresetClass('{{ $preset }}')"
+                            class="px-3 py-1.5 bg-gray-50 border border-gray-200 text-gray-700 text-xs font-medium rounded-full hover:border-indigo-400 hover:text-indigo-600 transition-colors">
+                        + {{ $preset }}
+                    </button>
+                    @endforeach
+                </div>
+            </div>
+            @endif
+
             {{-- Liste des classes --}}
             <div class="divide-y divide-gray-100">
                 @forelse($classes as $class)

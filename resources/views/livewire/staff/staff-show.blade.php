@@ -1,13 +1,19 @@
 <div class="page-transition">
 
     <div class="bg-white px-4 pt-10 pb-4 border-b border-gray-100">
-        <div class="flex items-center gap-3 mb-4">
-            <a href="{{ route('staff.index') }}" wire:navigate class="text-gray-400">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                </svg>
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <a href="{{ route('staff.index') }}" wire:navigate class="text-gray-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </a>
+                <h1 class="font-semibold text-gray-900">Fiche personnel</h1>
+            </div>
+            <a href="{{ route('staff.edit', $this->staff) }}" wire:navigate
+               class="text-xs font-semibold text-blue-600 border border-blue-200 px-3 py-1.5 rounded-xl">
+                Modifier
             </a>
-            <h1 class="font-semibold text-gray-900">Fiche personnel</h1>
         </div>
 
         <div class="flex flex-col items-center">

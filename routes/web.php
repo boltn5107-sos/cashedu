@@ -10,6 +10,7 @@ use App\Livewire\Students\StudentShow;
 use App\Livewire\Payments\PaymentCreate;
 use App\Livewire\Finances\FinanceIndex;
 use App\Livewire\Finances\ExpenseCreate;
+use App\Livewire\Staff\StaffForm;
 use App\Livewire\Staff\StaffList;
 use App\Livewire\Staff\StaffShow;
 use App\Http\Controllers\ReceiptController;
@@ -100,9 +101,12 @@ Route::middleware(['auth', 'role:directeur'])->group(function () {
     // Dépenses
     Route::get('/finances/depense', ExpenseCreate::class)->name('expenses.create');
 
-    // Personnel & salaires
+    // Personnel & salaires — statiques avant paramétriques
     Route::get('/personnel', StaffList::class)->name('staff.index');
+    Route::get('/personnel/nouveau', StaffForm::class)->name('staff.create');
     Route::get('/personnel/{staff}', StaffShow::class)->name('staff.show')
+        ->whereNumber('staff');
+    Route::get('/personnel/{staff}/modifier', StaffForm::class)->name('staff.edit')
         ->whereNumber('staff');
 
     // Paramètres

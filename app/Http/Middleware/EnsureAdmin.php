@@ -14,7 +14,7 @@ class EnsureAdmin
             return redirect()->route('login');
         }
 
-        if (auth()->user()->email !== env('ADMIN_EMAIL')) {
+        if (auth()->user()->email !== config('app.admin_email')) {
             abort(403, 'Accès réservé à l\'administrateur.');
         }
 
