@@ -1,18 +1,17 @@
 #!/bin/bash
-set -e
 
 echo "==> CashEdu startup..."
 
-# Lien storage
+# Lien storage (non-bloquant)
 php artisan storage:link --force 2>/dev/null || true
 
-# Cache production
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+# Cache production (non-bloquant)
+php artisan config:cache || echo "[WARN] config:cache failed"
+php artisan route:cache || echo "[WARN] route:cache failed"
+php artisan view:cache  || echo "[WARN] view:cache failed"
 
-# Migrations automatiques
-php artisan migrate --force
+# Migrations (non-bloquant — la DB peut ne pas etre encore prete)
+php artisan migrate --force 2>&1 || echo "[WARN] migrate failed — l'appli demarre quand meme"
 
 echo "==> Démarrage Apache..."
 exec apache2-foreground
