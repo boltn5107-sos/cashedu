@@ -43,8 +43,8 @@ class TestSeeder extends Seeder
             );
         }
 
-        // Super admin — email doit correspondre à ADMIN_EMAIL dans les env vars
-        User::firstOrCreate(
+        // Super admin — updateOrCreate garantit le bon mot de passe à chaque déploiement
+        User::updateOrCreate(
             ['email' => 'admin@cashedu.sn'],
             [
                 'name'     => 'Super Admin',
