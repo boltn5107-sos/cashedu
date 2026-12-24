@@ -58,7 +58,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
             </a>
-            <a href="https://wa.me/221XXXXXXXXX?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9mo%20de%20CashEdu"
+            <a href="https://wa.me/221774467596?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9mo%20de%20CashEdu"
                target="_blank"
                class="inline-flex items-center justify-center gap-2 border border-gray-200 text-gray-700 font-semibold px-6 py-3.5 rounded-2xl text-base hover:bg-gray-50 transition-colors">
                 <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 24 24">
@@ -367,7 +367,7 @@
                     </li>
                     @endforeach
                 </ul>
-                <a href="https://wa.me/221XXXXXXXXX?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20plan%20%C3%89cole%2B"
+                <a href="https://wa.me/221774467596?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20plan%20%C3%89cole%2B"
                    target="_blank"
                    class="block w-full text-center border border-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl hover:bg-gray-50 transition-colors text-sm">
                     Nous contacter
@@ -450,7 +450,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
             </a>
-            <a href="https://wa.me/221XXXXXXXXX?text=Bonjour%2C%20j%27aimerais%20une%20d%C3%A9mo%20de%20CashEdu"
+            <a href="https://wa.me/221774467596?text=Bonjour%2C%20j%27aimerais%20une%20d%C3%A9mo%20de%20CashEdu"
                target="_blank"
                class="inline-flex items-center justify-center gap-2 border-2 border-white/30 text-white font-semibold px-8 py-3.5 rounded-2xl text-base hover:bg-white/10 transition-colors">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -470,7 +470,7 @@
             <a href="#fonctionnalites" class="hover:text-white transition-colors">Fonctionnalités</a>
             <a href="#tarifs" class="hover:text-white transition-colors">Tarifs</a>
             <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
-            <a href="mailto:contact@cashedu.sn" class="hover:text-white transition-colors">Contact</a>
+            <a href="mailto:bayeserigneseck93@gmail.com" class="hover:text-white transition-colors">Contact</a>
             <a href="{{ route('login') }}" class="hover:text-white transition-colors">Connexion</a>
         </nav>
         <p class="text-xs text-gray-600">© {{ date('Y') }} CashEdu · Dakar, Sénégal</p>
@@ -478,8 +478,8 @@
 </footer>
 
 {{-- ===== BOUTON WHATSAPP FLOTTANT ===== --}}
-{{-- Remplacer 221XXXXXXXXX par ton vrai numéro WhatsApp --}}
-<a href="https://wa.me/221XXXXXXXXX?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20CashEdu"
+{{-- Remplacer 221774467596 par ton vrai numéro WhatsApp --}}
+<a href="https://wa.me/221774467596?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20CashEdu"
    target="_blank"
    class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg shadow-green-200 flex items-center justify-center transition-transform hover:scale-110"
    title="Contactez-nous sur WhatsApp">
