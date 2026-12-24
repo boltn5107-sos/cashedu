@@ -67,7 +67,8 @@ class Register extends Component
 
         Auth::login($user);
         session()->regenerate();
-        $this->redirect(route('dashboard'), navigate: true);
+        session()->flash('setup_welcome', true);
+        $this->redirect(route('settings.index'), navigate: true);
     }
 
     public function render()

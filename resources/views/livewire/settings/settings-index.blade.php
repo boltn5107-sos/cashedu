@@ -7,6 +7,21 @@
         </div>
     </div>
 
+    {{-- Bandeau de bienvenue après inscription --}}
+    @if(session('setup_welcome'))
+    <div class="mx-4 mt-4 lg:mx-8 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-start gap-3">
+        <div class="w-9 h-9 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+        </div>
+        <div>
+            <p class="font-semibold text-green-800 text-sm">Votre école est créée !</p>
+            <p class="text-xs text-green-700 mt-0.5">Commencez par ajouter vos classes ci-dessous, puis configurez les frais de scolarité.</p>
+        </div>
+    </div>
+    @endif
+
     <div class="px-4 py-5 space-y-6 lg:px-8 lg:py-8">
         <div class="max-w-4xl mx-auto space-y-6">
 

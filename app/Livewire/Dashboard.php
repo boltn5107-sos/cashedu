@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\ClassRoom;
 use App\Models\Enrollment;
 use App\Models\Expense;
 use App\Models\Payment;
@@ -76,10 +77,13 @@ class Dashboard extends Component
             return $p ? max(0, $s->base_salary - $p->net_paid) : $s->base_salary;
         });
 
+        $hasClasses = ClassRoom::where('school_id', $school?->id)->exists();
+
         return view('livewire.dashboard', compact(
             'collected', 'expenses', 'expected',
             'totalPaid', 'remaining', 'percent',
-            'lateCount', 'lateAmount', 'staffToPay', 'staffRemaining'
+            'lateCount', 'lateAmount', 'staffToPay', 'staffRemaining',
+            'hasClasses'
         ))->layout('layouts.app', ['title' => 'Accueil']);
     }
 }

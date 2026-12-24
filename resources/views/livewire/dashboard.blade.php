@@ -33,6 +33,24 @@
     {{-- ===== CONTENU ===== --}}
     <div class="px-4 lg:px-8 w-full">
 
+        {{-- Alerte configuration initiale --}}
+        @if(!$hasClasses && auth()->user()->isDirecteur())
+        <div class="-mt-4 mb-4 bg-orange-50 border border-orange-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.07 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                    </svg>
+                </div>
+                <p class="text-sm text-orange-800 font-medium">Aucune classe configurée — ajoutez vos niveaux pour commencer.</p>
+            </div>
+            <a href="{{ route('settings.index') }}" wire:navigate
+               class="flex-shrink-0 bg-orange-500 text-white text-xs font-semibold px-3 py-2 rounded-xl">
+                Configurer →
+            </a>
+        </div>
+        @endif
+
         {{-- Cartes KPI --}}
         <div class="-mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:-mt-6">
             <div class="bg-white rounded-2xl shadow p-4">
