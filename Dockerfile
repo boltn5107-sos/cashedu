@@ -28,17 +28,22 @@ RUN mkdir -p bootstrap/cache storage/framework/sessions storage/framework/views 
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-# Koyeb exige le port 8080
-RUN sed -i 's/Listen 80/Listen 8080/' /etc/apache2/ports.conf \
-    && sed -i 's/:80>/:8080>/' /etc/apache2/sites-available/000-default.conf \
-    && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' \
-           /etc/apache2/sites-available/000-default.conf
+# Config Apache complète — remplacement total du vhost par défaut
+RUN printf '<VirtualHost *:8080>\n\
+    ServerName cashedu\n\
+    DocumentRoot /var/www/html/public\n\
+\n\
+    <Directory /var/www/html/public>\n\
+        Options -Indexes +FollowSymLinks\n\
+        AllowOverride All\n\
+        Require all granted\n\
+    </Directory>\n\
+\n\
+    ErrorLog ${APACHE_LOG_DIR}/error.log\n\
+    CustomLog ${APACHE_LOG_DIR}/access.log combined\n\
+</VirtualHost>\n' > /etc/apache2/sites-available/000-default.conf
 
-RUN echo '<Directory /var/www/html/public>\n\
-    Options Indexes FollowSymLinks\n\
-    AllowOverride All\n\
-    Require all granted\n\
-</Directory>' >> /etc/apache2/sites-available/000-default.conf
+RUN sed -i 's/Listen 80/Listen 8080/' /etc/apache2/ports.conf
 
 RUN chown -R www-data:www-data storage bootstrap/cache
 
