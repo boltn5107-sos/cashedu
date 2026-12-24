@@ -51,5 +51,15 @@ class TestSeeder extends Seeder
                 ]
             );
         }
+
+        // Super admin — email doit correspondre à ADMIN_EMAIL dans les env vars
+        User::firstOrCreate(
+            ['email' => 'admin@cashedu.sn'],
+            [
+                'name'     => 'Super Admin',
+                'password' => Hash::make('CashEdu2024!'),
+                'role'     => 'directeur',
+            ]
+        );
     }
 }
