@@ -13,5 +13,8 @@ php artisan view:cache  || echo "[WARN] view:cache failed"
 # Migrations (non-bloquant — la DB peut ne pas etre encore prete)
 php artisan migrate --force 2>&1 || echo "[WARN] migrate failed — l'appli demarre quand meme"
 
+# Comptes de test (idempotent via firstOrCreate)
+php artisan db:seed --class=TestSeeder --force 2>&1 || echo "[WARN] seed failed"
+
 echo "==> Démarrage Apache..."
 exec apache2-foreground
