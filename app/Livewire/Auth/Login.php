@@ -44,7 +44,12 @@ class Login extends Component
 
         RateLimiter::clear($key);
         session()->regenerate();
-        $this->redirect(route('dashboard'), navigate: true);
+
+        $destination = auth()->user()->email === config('app.admin_email')
+            ? route('admin.dashboard')
+            : route('dashboard');
+
+        $this->redirect($destination, navigate: true);
     }
 
     public function render()

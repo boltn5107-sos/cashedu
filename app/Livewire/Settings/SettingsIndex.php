@@ -41,6 +41,10 @@ class SettingsIndex extends Component
         abort_if(!auth()->user()->isDirecteur(), 403);
 
         $school = auth()->user()->school;
+        if (!$school) {
+            $this->redirect(route('admin.dashboard'), navigate: true);
+            return;
+        }
 
         $this->school_name  = $school->name;
         $this->school_city  = $school->city ?? '';

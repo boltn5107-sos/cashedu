@@ -14,6 +14,7 @@ class StaffList extends Component
     {
         abort_if(!auth()->user()->isDirecteur(), 403);
         $school = auth()->user()->school;
+        abort_if(!$school, 403, 'Accès réservé aux comptes liés à une école.');
         $period = now()->format('Y-m');
 
         $staffList = Staff::where('school_id', $school->id)

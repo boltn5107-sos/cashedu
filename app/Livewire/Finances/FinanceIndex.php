@@ -14,6 +14,7 @@ class FinanceIndex extends Component
     {
         abort_if(!auth()->user()->canEncaissement(), 403);
         $school = auth()->user()->school;
+        abort_if(!$school, 403, 'Accès réservé aux comptes liés à une école.');
         $now    = now();
 
         [$startDate, $endDate] = match ($this->period) {

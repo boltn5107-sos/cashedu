@@ -32,13 +32,6 @@
         </nav>
 
         <div class="border-t border-gray-700 px-4 py-4 space-y-2">
-            <a href="{{ route('dashboard') }}"
-               class="flex items-center gap-2 text-xs text-gray-500 hover:text-gray-300 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-                Retour à l'app
-            </a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="flex items-center gap-2 text-xs text-gray-500 hover:text-red-400 transition-colors">
